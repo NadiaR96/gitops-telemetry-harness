@@ -33,9 +33,12 @@ post '/payload' do
     puts "[ENGINE] Launching infrastructure validation harness..."
     stdout, stderr, status = Open3.capture3("./verify_harness_binary --repo=#{data['repository']['clone_url']}")
     
-    if status.exitstatus != 0
-      puts "[AI GATEWAY] Validation failure detected. Ingesting errors to Google ADK..."
-    end
+       if status.exitstatus != 0
+        puts "[AI GATEWAY] Validation failure detected. Ingesting errors to Google ADK..."
+        # This line now natively triggers your Python agent graph shell drop
+        Open3.capture3("python3 trigger_agent_graph.py --errors='#{stderr.strip}'")
+      end
+
   end
 
   status 202
