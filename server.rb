@@ -36,7 +36,8 @@ post '/payload' do
        if status.exitstatus != 0
         puts "[AI GATEWAY] Validation failure detected. Ingesting errors to Google ADK..."
         # This line now natively triggers your Python agent graph shell drop
-        Open3.capture3("python3 trigger_agent_graph.py --errors='#{stderr.strip}'")
+        pid = spawn("./.venv/bin/python3 trigger_agent_graph.py --errors='#{stderr.strip}'")
+        Process.detach(pid) # Prevents zombie processes and frees the Ruby thread immediately
       end
 
   end
