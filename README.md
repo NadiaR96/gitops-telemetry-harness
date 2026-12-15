@@ -91,8 +91,11 @@ ruby server.rb
 
 2. Trigger an end-to-end self-healing test pass via `curl`:
 ```bash
+SIG="sha256=$(openssl dgst -sha256 -hmac "development_secret_token" -r mock_push.json | awk '{print $1}')"
+
 curl -X POST http://localhost:4567/payload \
   -H "Content-Type: application/json" \
-  -H "X-Hub-Signature-256: sha256=development_secret_token" \
-  -d @mock_push.json
+  -H "X-Hub-Signature-256: $SIG" \
+  --data-binary @mock_push.json
+
 ```
