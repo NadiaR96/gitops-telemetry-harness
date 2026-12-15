@@ -16,7 +16,7 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
-      - run: gem install rspec && rspec
+      - run: gem install sinatra rack-test rspec && rspec
 
       - name: Set up Go & Run Telemetry Validator Tests
         uses: actions/setup-go@v5

@@ -1,5 +1,7 @@
 # Agentic GitOps Telemetry Harness
 
+[![Polyglot CI](https://github.com/NadiaR96/gitops-telemetry-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/NadiaR96/gitops-telemetry-harness/actions/workflows/ci.yml)
+
 An asynchronous, polyglot self-healing infrastructure pipeline that automatically ingests real-time machine telemetry, isolates system dependency risks, and leverages Google GenAI models to perform live infrastructure code remediation natively on disk.
 
 ```mermaid
