@@ -1,3 +1,8 @@
 verify_harness_binary
 mock_push.json
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.test
+coverage.out

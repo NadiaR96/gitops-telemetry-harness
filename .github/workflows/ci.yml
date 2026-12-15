@@ -1,0 +1,33 @@
+name: Polyglot CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-polyglot-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Ruby & Run HMAC Webhook Specs
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - run: gem install rspec && rspec
+
+      - name: Set up Go & Run Telemetry Validator Tests
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - run: go test ./... -v
+
+      - name: Set up Python & Run Agent Guardrail Tests
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install pytest google-genai
+          pytest -v
